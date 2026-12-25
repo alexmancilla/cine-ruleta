@@ -355,11 +355,16 @@ export function NominationsPanel({
       <div className="rounded-2xl border border-slate-800 bg-slate-900/55 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-white">
-              Sugerencias rápidas (Disney+ y Prime Video)
-            </h2>
-            <p className="text-xs text-slate-400">
-              Curadas para noches de Avengers, Aliens, Robots, Dune y Sci-Fi. Se agregan a nombre de{' '}
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-bold text-white">
+                Sugerencias rápidas (Disney+ y Prime Video MX)
+              </h2>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                Verificado MX · Suscripción
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-400">
+              40 pelis incluidas en Disney+ y Prime Video México (sin renta). Se agregan a nombre de{' '}
               <span className="font-semibold text-cyan-300">{selectedFriend}</span>.
             </p>
           </div>
