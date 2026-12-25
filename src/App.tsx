@@ -144,6 +144,13 @@ export function App() {
     setFriends((prev) => (prev.includes(name) ? prev : [...prev, name]))
   }
 
+  const handleRemoveFriend = (name: string) => {
+    setFriends((prev) => {
+      if (prev.length <= 1) return prev
+      return prev.filter((f) => f !== name)
+    })
+  }
+
   const handleChangeVote = (movieId: string, delta: number) => {
     setNominations((prev) =>
       prev.map((m) => (m.id === movieId ? { ...m, votes: Math.max(0, m.votes + delta) } : m))
@@ -338,6 +345,7 @@ export function App() {
             onRemoveNomination={handleRemoveNomination}
             onClearAll={handleClearAll}
             onAddFriend={handleAddFriend}
+            onRemoveFriend={handleRemoveFriend}
             onGoToRoulette={() => setTab('roulette')}
             onGoToVoting={() => setTab('voting')}
           />

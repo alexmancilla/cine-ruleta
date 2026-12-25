@@ -8,6 +8,7 @@ import {
   Sparkles,
   Trash2,
   UserPlus,
+  X,
 } from 'lucide-react'
 import { CURATED_CATALOG, VIBE_META } from '../data/catalog'
 import type { CatalogMovie, Nomination, Platform, Vibe } from '../types'
@@ -20,6 +21,7 @@ interface NominationsPanelProps {
   onRemoveNomination: (id: string) => void
   onClearAll: () => void
   onAddFriend: (name: string) => void
+  onRemoveFriend: (name: string) => void
   onGoToRoulette: () => void
   onGoToVoting: () => void
 }
@@ -31,6 +33,7 @@ export function NominationsPanel({
   onRemoveNomination,
   onClearAll,
   onAddFriend,
+  onRemoveFriend,
   onGoToRoulette,
   onGoToVoting,
 }: NominationsPanelProps) {
@@ -111,6 +114,15 @@ export function NominationsPanel({
     setShowAddFriend(false)
   }
 
+  const handleDeleteFriend = (name: string) => {
+    if (friends.length <= 1) return
+    onRemoveFriend(name)
+    if (selectedFriend === name) {
+      const next = friends.find((f) => f !== name)
+      if (next) setSelectedFriend(next)
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Top Grid: Custom Add + Current List */}
@@ -129,28 +141,46 @@ export function NominationsPanel({
           <div className="mb-4 space-y-2">
             <label className="text-xs font-semibold text-slate-300">¿Quién propone?</label>
             <div className="flex flex-wrap items-center gap-1.5">
-              {friends.map((friend) => (
-                <button
-                  key={friend}
-                  type="button"
-                  onClick={() => setSelectedFriend(friend)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition border ${
-                    selectedFriend === friend
-                      ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                      : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-slate-500'
-                  }`}
-                >
-                  {friend}
-                </button>
-              ))}
+              {friends.map((friend) => {
+                const isSelected = selectedFriend === friend
+                return (
+                  <div
+                    key={friend}
+                    className={`inline-flex items-center rounded-full border text-xs font-semibold transition ${
+                      isSelected
+                        ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
+                        : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-slate-500'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFriend(friend)}
+                      className="py-1 pl-3 pr-2"
+                    >
+                      {friend}
+                    </button>
+                    {friends.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteFriend(friend)}
+                        aria-label={`Eliminar a ${friend}`}
+                        title={`Eliminar a ${friend}`}
+                        className="mr-1 flex h-4 w-4 items-center justify-center rounded-full text-slate-400 transition hover:bg-rose-500/25 hover:text-rose-300"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    )}
+                  </div>
+                )
+              })}
               {!showAddFriend ? (
                 <button
                   type="button"
                   onClick={() => setShowAddFriend(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-slate-600 px-2.5 py-1 text-xs text-slate-400 hover:border-cyan-400 hover:text-cyan-300"
+                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-cyan-500/50 bg-cyan-500/5 px-3 py-1 text-xs font-semibold text-cyan-300 hover:border-cyan-400 hover:bg-cyan-500/15"
                 >
-                  <UserPlus className="h-3 w-3" />
-                  Amigo
+                  <UserPlus className="h-3.5 w-3.5" />
+                  + Amigo
                 </button>
               ) : (
                 <form onSubmit={handleCreateFriend} className="inline-flex items-center gap-1">
@@ -160,13 +190,24 @@ export function NominationsPanel({
                     value={newFriendInput}
                     onChange={(e) => setNewFriendInput(e.target.value)}
                     placeholder="Nombre..."
-                    className="w-24 rounded-full border border-cyan-400/60 bg-slate-950 px-2.5 py-1 text-xs text-white focus:outline-none"
+                    className="w-28 rounded-full border border-cyan-400/60 bg-slate-950 px-2.5 py-1 text-xs text-white focus:outline-none"
                   />
                   <button
                     type="submit"
                     className="rounded-full bg-cyan-500 px-2.5 py-1 text-xs font-bold text-slate-950"
                   >
                     OK
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAddFriend(false)
+                      setNewFriendInput('')
+                    }}
+                    aria-label="Cancelar"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-800 hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
                   </button>
                 </form>
               )}
